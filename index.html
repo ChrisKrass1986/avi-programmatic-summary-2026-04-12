@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmatic Opportunities Summary — April 13, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-tech-white:#f5f7fa;
+  --color-ultra-violet:#6f3fee;
+  --color-dark-indigo:#0a0420;
+  --color-coral:#fa9479;
+  --color-orchid:#c775a4;
+  --color-amethyst:#3f2488;
+  --color-bg:#0a0420;
+  --color-surface:#1a1040;
+  --color-surface-alt:#120930;
+  --color-surface-hover:#221550;
+  --color-border:rgba(255,255,255,0.06);
+  --color-border-accent:rgba(111,63,238,0.2);
+  --color-positive:#22c55e;
+  --color-positive-bg:rgba(34,197,94,0.15);
+  --color-negative:#ef4444;
+  --color-negative-bg:rgba(239,68,68,0.15);
+  --chart-1:#8b5cf6;
+  --chart-2:#6f3fee;
+  --chart-3:#a78bfa;
+  --chart-4:#c775a4;
+  --chart-5:#fa9479;
+  --gradient-header:linear-gradient(to right,#fa9479,#c775a4,#6f3fee);
+  --gradient-asset:linear-gradient(to right,#c775a4,#6f3fee,#3f2488);
+  --font-primary:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --border-radius:14px;
+  --border-radius-sm:8px;
+  --border-radius-pill:50px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-primary);background:var(--color-bg);color:var(--color-tech-white);min-height:100vh;padding:0;}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid var(--color-border);background:var(--color-surface-alt);position:sticky;top:0;z-index:100;}
+.top-bar-logo svg{height:28px;width:auto;display:block;}
+.top-bar-context{display:flex;align-items:center;gap:16px;}
+.top-bar-label{font-size:12px;font-weight:500;color:rgba(245,247,250,0.4);letter-spacing:0.5px;}
+.top-bar-badge{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--border-radius-sm);padding:5px 12px;font-size:12px;font-weight:500;color:rgba(245,247,250,0.6);}
+.page{max-width:1100px;margin:0 auto;padding:48px 32px;}
+.logo-wrap{display:flex;justify-content:center;margin-bottom:36px;}
+.taiv-logo{height:36px;width:174px;}
+.header{text-align:center;margin-bottom:48px;}
+.header-title-gradient{font-size:48px;font-weight:800;line-height:1.1;background:var(--gradient-header);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.header-subtitle{font-size:16px;font-weight:400;color:rgba(245,247,250,0.5);}
+.header-meta{display:flex;justify-content:center;gap:24px;margin-top:24px;flex-wrap:wrap;}
+.meta-pill{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--border-radius-pill);padding:8px 18px;font-size:13px;font-weight:500;color:rgba(245,247,250,0.7);}
+.meta-pill span{color:var(--color-tech-white);font-weight:700;}
+.gradient-line{height:1px;background:var(--gradient-asset);border-radius:1px;margin:0 0 40px 0;opacity:0.4;}
+.divider{height:1px;background:var(--color-border);margin:32px 0;}
+.section-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--color-ultra-violet);margin-bottom:16px;}
+.section-header{font-size:20px;font-weight:700;color:var(--color-tech-white);margin-bottom:4px;}
+.section-subhead{font-size:13px;color:rgba(245,247,250,0.45);margin-bottom:28px;}
+.card{border-radius:var(--border-radius);padding:24px;background:var(--color-surface);border:1px solid var(--color-border);}
+.card-title{font-size:15px;font-weight:600;color:var(--color-tech-white);margin-bottom:20px;}
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.stat-card{border-radius:var(--border-radius);padding:22px 20px;background:var(--color-surface);border:1px solid var(--color-border);}
+.stat-number{font-size:32px;font-weight:800;color:var(--color-tech-white);line-height:1;margin-bottom:4px;}
+.stat-label{font-size:12px;font-weight:400;color:rgba(245,247,250,0.5);margin-bottom:10px;}
+.stat-change{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:var(--border-radius-sm);font-size:11px;font-weight:600;}
+.stat-change.positive{background:var(--color-positive-bg);color:var(--color-positive);}
+.stat-change.negative{background:var(--color-negative-bg);color:var(--color-negative);}
+.stat-change-context{font-size:11px;font-weight:400;color:rgba(245,247,250,0.35);margin-left:6px;}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px;}
+.two-col-equal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px;}
+.callout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.callout{border-radius:var(--border-radius);padding:20px;background:var(--color-surface);border:1px solid var(--color-border);}
+.callout-icon{font-size:20px;margin-bottom:10px;display:block;}
+.callout-headline{font-size:14px;font-weight:600;color:var(--color-tech-white);margin-bottom:6px;line-height:1.3;}
+.callout-body{font-size:12px;font-weight:400;color:rgba(245,247,250,0.55);line-height:1.5;}
+.callout-body strong{color:var(--color-coral);font-weight:600;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bar-label{font-size:12px;font-weight:500;color:rgba(245,247,250,0.7);width:170px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-track{flex:1;background:rgba(255,255,255,0.05);border-radius:4px;height:20px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;transition:width 0.3s ease;}
+.bar-fill.primary{background:var(--chart-1);}
+.bar-fill.secondary{background:var(--chart-2);}
+.bar-fill.tertiary{background:var(--chart-3);}
+.bar-fill.muted{background:rgba(139,92,246,0.3);}
+.bar-fill.top1{background:var(--gradient-header);}
+.bar-fill.top2{background:linear-gradient(to right,#c775a4,#9a5cc6);}
+.bar-fill.top3{background:linear-gradient(to right,#6f3fee,#3f2488);}
+.bar-fill.rest{background:rgba(111,63,238,0.3);}
+.bar-pct{font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);width:52px;text-align:right;flex-shrink:0;}
+.insight-note{font-size:11px;font-weight:400;color:rgba(245,247,250,0.45);line-height:1.6;margin-top:14px;padding-top:13px;border-top:1px solid var(--color-border);}
+.insight-note strong{color:var(--color-coral);}
+.data-table{width:100%;border-collapse:collapse;font-size:12px;}
+.data-table th{text-align:left;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,247,250,0.4);padding:0 8px 10px 0;border-bottom:1px solid var(--color-border);}
+.data-table td{padding:8px 8px 8px 0;border-bottom:1px solid rgba(255,255,255,0.03);color:rgba(245,247,250,0.8);vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.summary-text{font-size:14px;line-height:1.7;color:rgba(245,247,250,0.7);margin-bottom:16px;}
+.summary-text strong{color:var(--color-tech-white);font-weight:600;}
+.section-block{margin-bottom:48px;}
+.footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--color-border);}
+.footer-caption{font-size:11px;font-weight:300;color:rgba(245,247,250,0.3);margin-top:10px;}
+@media(max-width:900px){
+  .top-bar{padding:16px 24px;}
+  .two-col,.two-col-equal{grid-template-columns:1fr;}
+  .three-col,.four-col{grid-template-columns:1fr 1fr;}
+  .callout-grid{grid-template-columns:repeat(2,1fr);}
+  .stat-cards{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+  .page{padding:28px 16px;}
+  .top-bar{padding:14px 16px;}
+  .top-bar-logo svg{height:22px;}
+  .header-title-gradient{font-size:32px;}
+  .stat-cards{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .stat-number{font-size:26px;}
+  .callout-grid{grid-template-columns:1fr;}
+  .three-col,.four-col{grid-template-columns:1fr;}
+  .bar-label{width:120px;font-size:11px;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-logo"><svg style="height:28px;width:auto;"  viewBox="0 0 940.93 194.71" xmlns="http://www.w3.org/2000/svg" aria-label="Taiv">
+  <defs><style>.cls-1{fill:#f5f7fa;}</style></defs>
+  <g>
+    <path class="cls-1" d="M577.56,20.12h37.14q2.96,7.4,3.9,9.85c.11.28.22.57.33.86.23.6.46,1.19.69,1.79.55,1.44,1.11,2.89,1.67,4.33.19.49.38.98.57,1.48,1.18,3.06,2.36,6.11,3.55,9.16,1.89,4.87,3.77,9.74,5.65,14.61,1.64,4.24,3.28,8.49,4.92,12.73,1.89,4.87,3.77,9.74,5.65,14.61,1.64,4.24,3.28,8.49,4.92,12.73,1.89,4.87,3.77,9.74,5.65,14.61,1.64,4.24,3.28,8.49,4.92,12.73,1.77,4.55,3.53,9.11,5.29,13.67,1.78,4.63,3.57,9.25,5.37,13.88.69,1.78,1.38,3.55,2.07,5.33.21.53.41,1.06.62,1.59.63,1.62,1.26,3.24,1.89,4.87.2.51.39,1.01.59,1.52.27.69.54,1.39.81,2.08.08.21.16.41.24.63q.54,1.41.54,1.69c-4.01.03-8.01.05-12.02.07-1.86,0-3.72.02-5.58.03-1.62.01-3.25.02-4.87.02-.86,0-1.72,0-2.57.02q-8.62.08-12.09-3.23c-.17-.16-.33-.31-.5-.47-2.28-2.39-3.1-5.78-4.12-8.84-.14-.43-.29-.85-.43-1.28-.38-1.12-.75-2.24-1.13-3.36-.59-1.78-1.19-3.56-1.79-5.33-.22-.64-.43-1.28-.65-1.93-.88-2.61-1.76-5.22-2.7-7.81-.07-.21-.15-.43-.23-.64-.06-.18-.13-.36-.2-.55q-.14-.47-.14-1.25h-58.8c-.26.94-.51,1.87-.77,2.84-.3.93-.6,1.86-.91,2.78-.09.26-.17.52-.26.79-.28.84-.56,1.68-.84,2.52-.2.59-.39,1.17-.59,1.76-.4,1.19-.8,2.38-1.2,3.57-.46,1.36-.92,2.73-1.37,4.1-.32.96-.64,1.92-.97,2.88-.15.44-.3.89-.44,1.33-1.49,4.46-2.92,8.1-7.08,10.71-1.6.78-3.13,1.32-4.91,1.32-.26,0-.52,0-.79,0-.29,0-.57,0-.87,0h-.92c-1,0-2,0-3,0-.69,0-1.38,0-2.08,0-1.64,0-3.28,0-4.91,0-1.86,0-3.73,0-5.59,0-3.83,0-7.67,0-11.5-.01q1.66-4.73,2.4-6.61c.07-.19.15-.38.22-.57.16-.4.32-.81.48-1.21.45-1.15.9-2.29,1.35-3.44.1-.25.19-.49.29-.75,1.25-3.2,2.48-6.4,3.72-9.6.49-1.27.98-2.53,1.46-3.8.12-.31.24-.62.36-.94,1.17-3.02,2.34-6.04,3.51-9.06,1.77-4.55,3.53-9.11,5.29-13.67,1.77-4.6,3.55-9.2,5.34-13.8.1-.26.2-.52.3-.78.8-2.06,1.6-4.12,2.4-6.18.7-1.81,1.4-3.61,2.1-5.42.1-.26.2-.52.3-.78,1.68-4.34,3.36-8.68,5.03-13.02,1.77-4.6,3.55-9.2,5.34-13.8.1-.26.2-.52.3-.78.8-2.06,1.6-4.12,2.4-6.18.7-1.81,1.4-3.61,2.1-5.42.1-.26.2-.52.3-.78,1.68-4.34,3.36-8.68,5.03-13.02,1.73-4.49,3.46-8.97,5.2-13.46.2-.53.41-1.05.61-1.58.28-.73.57-1.46.85-2.2q.12-.3.24-.62c.95-2.44,1.93-4.86,2.9-7.29ZM595.87,52.87c-.08.27-.15.54-.23.82-1.54,5.45-3.18,10.85-5.1,16.18-.94,2.62-1.85,5.25-2.75,7.88-.07.22-.15.44-.23.67-2.06,6.05-4.08,12.12-6.09,18.19-.65,1.96-1.3,3.92-1.95,5.89-.26.77-.51,1.53-.76,2.3-.93,2.8-1.88,5.59-2.87,8.37-.08.24-.17.47-.25.72-.07.21-.15.42-.22.63q-.19.5-.16,1.03h41.78q-2.41-7.45-4.88-14.88c-.15-.45-.3-.91-.46-1.36-.4-1.18-.8-2.37-1.2-3.55-.42-1.25-.84-2.5-1.26-3.75-1.58-4.69-3.17-9.39-4.76-14.08-.07-.2-.14-.4-.21-.6-.63-1.85-1.25-3.71-1.88-5.56-1.18-3.47-2.35-6.95-3.51-10.43q-.16-.47-.32-.95c-.83-2.5-1.63-5-2.41-7.51h-.26Z"/>
+    <path class="cls-1" d="M784.39,20.12c4.12-.02,8.25-.03,12.37-.04,1.92,0,3.83,0,5.75-.02,1.67,0,3.34-.01,5.01-.01.88,0,1.77,0,2.65,0,.99,0,1.98,0,2.97,0,.29,0,.58,0,.88,0,3.58.01,6.25,1.18,8.93,3.5,2.17,2.44,3.06,5.51,4.12,8.54.19.53.38,1.07.57,1.6.41,1.15.82,2.3,1.23,3.45,1.02,2.86,2.05,5.72,3.08,8.57.36,1,.72,2.01,1.09,3.01,1.57,4.36,3.15,8.72,4.74,13.07,1.83,5.03,3.65,10.05,5.46,15.09.06.17.12.33.18.5.3.83.6,1.66.9,2.49.06.16.12.32.18.49.12.33.23.65.35.98,1.06,2.94,2.12,5.88,3.18,8.82.27.74.53,1.47.8,2.21.81,2.23,1.61,4.46,2.42,6.69,2.33,6.43,4.66,12.87,6.89,19.34.06.17.12.34.18.52,1.77,5.11,3.31,10.26,4.72,15.47.15-.56.3-1.13.45-1.69.05-.17.09-.35.14-.53.32-1.19.63-2.37.94-3.56,1.42-5.37,3.1-10.63,4.92-15.88.15-.45.31-.89.46-1.34,1.84-5.32,3.71-10.63,5.63-15.93.07-.19.14-.39.21-.59.07-.2.14-.39.22-.6,1-2.77,1.99-5.54,2.99-8.31,1.79-5,3.59-10.01,5.38-15.01,1.77-4.93,3.54-9.86,5.31-14.79.59-1.65,1.18-3.31,1.78-4.96.58-1.6,1.15-3.2,1.72-4.8.6-1.67,1.2-3.34,1.8-5.01.32-.9.64-1.8.97-2.7,1.17-3.26,2.34-6.52,3.55-9.77.08-.21.16-.43.24-.65.66-1.73,1.48-3.14,2.75-4.51q.23-.25.47-.51c1.91-1.86,4.65-3.13,7.32-3.13.27,0,.54,0,.82,0,.29,0,.59,0,.89,0,.31,0,.62,0,.94,0,.86,0,1.71,0,2.56,0,.89,0,1.79,0,2.68,0,1.69,0,3.38,0,5.08,0,1.92,0,3.85,0,5.78,0,3.96,0,7.92,0,11.88.01-.15.85-.36,1.61-.67,2.41q-.13.33-.26.66c-.1.23-.19.47-.29.71-.1.25-.2.5-.3.76-.33.83-.66,1.67-1,2.5-.23.59-.47,1.18-.7,1.77-.5,1.25-1,2.49-1.49,3.74-.62,1.55-1.24,3.11-1.86,4.66-3.04,7.64-6.11,15.27-9.2,22.89-2.07,5.11-4.12,10.23-6.18,15.34-.12.29-.23.58-.35.87-3.78,9.4-7.54,18.82-11.29,28.24-3.8,9.56-7.63,19.12-11.48,28.66-2.32,5.75-4.63,11.51-6.95,17.27-.6,1.5-1.21,3-1.81,4.5-.46,1.14-.91,2.27-1.37,3.41-.22.55-.44,1.1-.66,1.65-1.1,2.74-2.2,5.48-3.29,8.22-.17.43-.34.86-.52,1.29-.31.79-.62,1.57-.94,2.36-.13.34-.27.68-.41,1.03-.12.29-.23.59-.35.89q-.28.65-.53.91c-.42.02-.85.03-1.27.03-.28,0-.55,0-.84,0-.31,0-.61,0-.93,0h-.97c-.88,0-1.76,0-2.64,0-.92,0-1.83,0-2.75,0-1.74,0-3.48,0-5.21,0-1.98,0-3.96,0-5.93,0-4.07,0-8.14,0-12.21-.01-.82-1.78-1.6-3.56-2.32-5.38-.1-.24-.19-.48-.29-.72-.31-.79-.62-1.57-.93-2.36-.22-.56-.45-1.12-.67-1.69-.48-1.2-.95-2.4-1.43-3.59-1.2-3.02-2.4-6.04-3.6-9.07-.19-.48-.39-.97-.58-1.45-2.18-5.47-4.36-10.94-6.57-16.4-.25-.63-.51-1.25-.76-1.88-.69-1.72-1.38-3.44-2.08-5.15-2.35-5.84-4.71-11.68-7.06-17.52-.11-.29-.23-.58-.35-.87-4.13-10.26-8.22-20.52-12.3-30.8-2.47-6.22-4.96-12.43-7.47-18.63-.1-.25-.2-.5-.31-.76-.1-.25-.21-.5-.31-.76-1.98-4.89-3.94-9.78-5.91-14.67-.48-1.21-.97-2.41-1.45-3.62q-4.64-11.53-6.44-16.09c-.12-.29-.23-.58-.35-.87-.1-.25-.2-.51-.3-.77-.09-.21-.17-.43-.26-.65q-.18-.51-.18-1.02Z"/>
+    <path class="cls-1" d="M396.71,19.9c.19,0,.38,0,.58,0,.63,0,1.27,0,1.91,0,.46,0,.92,0,1.38,0,1.27,0,2.53,0,3.8,0,1.37,0,2.73,0,4.1,0,2.68,0,5.35,0,8.03,0,2.17,0,4.35,0,6.52,0q.46,0,.94,0c.63,0,1.26,0,1.89,0,5.9,0,11.8,0,17.69,0,5.4,0,10.79,0,16.19,0,5.54,0,11.08,0,16.62,0,3.11,0,6.22,0,9.33,0,2.65,0,5.29,0,7.94,0,1.35,0,2.7,0,4.05,0,1.24,0,2.47,0,3.71,0,.45,0,.89,0,1.34,0,3.09-.02,6.03.13,8.36,2.42,1.51,1.81,2.08,3.64,2.37,5.93.03.23.06.46.09.7.11.81.21,1.62.32,2.43q.06.47.12.96c.3,2.34.6,4.68.88,7.02.1.76.19,1.53.29,2.29.09.74.18,1.48.28,2.21.04.35.09.7.13,1.05.06.49.12.97.18,1.46.04.28.07.55.11.83q.07.68.07,1.46h-46.94v126.11h-36.36V48.62h-47.19c0-1.43.05-2.73.24-4.13q.04-.29.08-.59c.09-.64.17-1.28.26-1.92.06-.45.12-.9.18-1.34.13-.94.26-1.87.39-2.81.17-1.2.33-2.39.49-3.59.12-.93.25-1.85.38-2.78.06-.44.12-.88.18-1.32q.58-4.38,1.67-6.28c.14-.27.29-.54.44-.82,1.74-2.12,4.28-3.14,6.97-3.14Z"/>
+    <path class="cls-1" d="M711.15,20.12c3.65-.02,7.3-.04,10.95-.05,1.69,0,3.39-.01,5.08-.02,1.64-.01,3.28-.02,4.91-.02.62,0,1.25,0,1.87-.01.87,0,1.75,0,2.63,0,.26,0,.51,0,.77-.01,2.97.02,5.38,1.06,7.49,3.14,2.13,2.32,2.74,4.96,2.73,8.04v.76c0,.84,0,1.67,0,2.51,0,.6,0,1.21,0,1.81,0,1.49,0,2.98,0,4.46,0,1.78,0,3.57,0,5.35,0,3.29,0,6.58,0,9.87,0,3.26,0,6.52,0,9.77v3.7c0,7.29,0,14.57-.01,21.86,0,7.08,0,14.16-.01,21.23v.66c0,2.19,0,4.38,0,6.57,0,4.46,0,8.93,0,13.39v.62c0,13.7-.01,27.41-.02,41.11-3.68.02-7.37.04-11.05.05-1.71,0-3.42.01-5.13.02-1.65.01-3.3.02-4.95.02-.63,0-1.26,0-1.89.01-.88,0-1.77,0-2.65,0-.26,0-.52,0-.78.01-2.85-.02-5.28-.95-7.33-2.97-2.81-3.32-2.73-6.94-2.7-11.07,0-.61,0-1.22,0-1.82,0-1.49,0-2.98,0-4.48,0-1.79,0-3.58,0-5.36,0-3.3,0-6.6,0-9.9,0-3.27.01-6.53.01-9.8v-.62c0-1.03,0-2.06,0-3.1,0-7.31,0-14.61.02-21.92.01-7.1.02-14.2.02-21.29v-.66c0-2.2,0-4.4,0-6.59,0-4.48,0-8.95,0-13.43v-.62c.01-13.74.03-27.48.04-41.23Z"/>
+    <g>
+      <path class="cls-1" d="M317.79,0H37.02l84.58,49.73,187.46,111.65c3.85,2.29,8.8-.38,8.8-4.75V0h-.07Z"/>
+      <path class="cls-1" d="M8.74,4.54c-.77-.46-1.58-.71-2.38-.8-.05,0-.1-.01-.15-.02-.04,0-.09,0-.13,0-.09,0-.19,0-.28,0-.02,0-.05,0-.07,0-.09,0-.18,0-.26,0-.07,0-.14,0-.21.02-.02,0-.05,0-.07,0-2.76.27-5.17,2.48-5.17,5.52v149.87h0v7.26l58.55-.38,95.37-.06h126.17l-85.16-50.48L8.74,4.54Z"/>
+      <path class="cls-1" d="M220.59,180.52h-125.29c-1.07,0-1.95.81-2.05,1.85h-.01s0,.21,0,.21c0,0,0,0,0,0v12.12h129.41v-12.12c0-1.14-.92-2.06-2.06-2.06Z"/>
+    </g>
+  </g>
+</svg></div>
+  <div class="top-bar-context">
+    <span class="top-bar-label">PROGRAMMATIC OPPORTUNITIES SUMMARY</span>
+    <span class="top-bar-badge">Week of Apr 6–12, 2026</span>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-title-gradient">Programmatic Opportunities Summary</div>
+  <div class="header-subtitle">Week of April 6–12, 2026 &nbsp;·&nbsp; Generated April 13, 2026</div>
+  <div class="header-meta">
+    <div class="meta-pill">Total Revenue <span>$127,731.57</span></div>
+    <div class="meta-pill">SSPs <span>4 Active</span></div>
+    <div class="meta-pill">Advertisers <span>514</span></div>
+    <div class="meta-pill">Prior Week <span>Mar 27 (PE &amp; BS only)</span></div>
+  </div>
+</div>
+
+<div class="gradient-line"></div>
+
+<!-- SECTION A: EXECUTIVE SUMMARY -->
+<div class="section-block">
+  <div class="section-label">A &nbsp;·&nbsp; Executive Summary</div>
+  <div class="section-header">Weekly Overview</div>
+  <div class="section-subhead">Revenue across all active SSPs for the week of April 6–12, 2026</div>
+
+  <div class="stat-cards">
+    <div class="stat-card">
+      <div class="stat-number">$93.6K</div>
+      <div class="stat-label">Vistar Revenue</div>
+      <span class="stat-change" style="background:rgba(255,255,255,0.06);color:rgba(245,247,250,0.4);">— no prior</span>
+      <span class="stat-change-context">no prior week</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$27.2K</div>
+      <div class="stat-label">Place Exchange Revenue</div>
+      <span class="stat-change negative">&#9660; 77.0%</span>
+      <span class="stat-change-context">vs Mar 27</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$6.5K</div>
+      <div class="stat-label">Hivestack Revenue</div>
+      <span class="stat-change" style="background:rgba(255,255,255,0.06);color:rgba(245,247,250,0.4);">— no prior</span>
+      <span class="stat-change-context">no prior week</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$388.57</div>
+      <div class="stat-label">Broadsign Revenue</div>
+      <span class="stat-change negative">&#9660; 29.4%</span>
+      <span class="stat-change-context">vs Mar 27</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Revenue by SSP</div>
+      <div style="display:flex;gap:12px;align-items:flex-end;padding:16px 0;"><div style="display:flex;flex-direction:column;align-items:center;flex:1;gap:6px;">
+  <div style="font-size:10px;font-weight:600;color:rgba(245,247,250,0.4);">no prior</div>
+  <div style="width:100%;background:rgba(255,255,255,0.05);border-radius:6px;height:160px;display:flex;align-items:flex-end;overflow:hidden;">
+    <div style="width:100%;height:160.0px;background:var(--chart-1);border-radius:4px 4px 0 0;transition:height 0.3s;"></div>
+  </div>
+  <div style="font-size:11px;font-weight:600;color:var(--color-tech-white);">$93.6K</div>
+  <div style="font-size:10px;color:rgba(245,247,250,0.5);">Vistar</div>
+</div><div style="display:flex;flex-direction:column;align-items:center;flex:1;gap:6px;">
+  <div style="font-size:10px;font-weight:600;color:#ef4444;">-77.0%</div>
+  <div style="width:100%;background:rgba(255,255,255,0.05);border-radius:6px;height:160px;display:flex;align-items:flex-end;overflow:hidden;">
+    <div style="width:100%;height:46.5px;background:var(--chart-2);border-radius:4px 4px 0 0;transition:height 0.3s;"></div>
+  </div>
+  <div style="font-size:11px;font-weight:600;color:var(--color-tech-white);">$27.2K</div>
+  <div style="font-size:10px;color:rgba(245,247,250,0.5);">Place Exchange</div>
+</div><div style="display:flex;flex-direction:column;align-items:center;flex:1;gap:6px;">
+  <div style="font-size:10px;font-weight:600;color:rgba(245,247,250,0.4);">no prior</div>
+  <div style="width:100%;background:rgba(255,255,255,0.05);border-radius:6px;height:160px;display:flex;align-items:flex-end;overflow:hidden;">
+    <div style="width:100%;height:11.1px;background:var(--chart-4);border-radius:4px 4px 0 0;transition:height 0.3s;"></div>
+  </div>
+  <div style="font-size:11px;font-weight:600;color:var(--color-tech-white);">$6.5K</div>
+  <div style="font-size:10px;color:rgba(245,247,250,0.5);">Hivestack</div>
+</div><div style="display:flex;flex-direction:column;align-items:center;flex:1;gap:6px;">
+  <div style="font-size:10px;font-weight:600;color:#ef4444;">-29.4%</div>
+  <div style="width:100%;background:rgba(255,255,255,0.05);border-radius:6px;height:160px;display:flex;align-items:flex-end;overflow:hidden;">
+    <div style="width:100%;height:4.0px;background:var(--chart-5);border-radius:4px 4px 0 0;transition:height 0.3s;"></div>
+  </div>
+  <div style="font-size:11px;font-weight:600;color:var(--color-tech-white);">$388.57</div>
+  <div style="font-size:10px;color:rgba(245,247,250,0.5);">Broadsign</div>
+</div></div>
+      <div class="insight-note">WoW comparisons available for Place Exchange and Broadsign only. Vistar and Hivestack prior-week files are locked — all advertisers on those SSPs appear as new buyers this week.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">The Week's Story</div>
+      <p class="summary-text"><strong>Vistar leads the network</strong> with <strong>$93,614.22</strong> in programmatic revenue this week. The top three spenders — <strong>fcagroup.com ($15.5K)</strong>, <strong>TurboTax ($14.8K)</strong>, and <strong>Choice Hotels ($9.4K)</strong> — together account for over 42% of total Vistar revenue. Tax season is visible in the data: TurboTax at nearly $15K signals strong seasonal activation in programmatic OOH.</p>
+      <p class="summary-text"><strong>Place Exchange pulled back</strong> to <strong>$27,234.77</strong>, but this comparison uses Mar 27 as the prior week (2 weeks prior), making the -77% figure more likely a reflection of date range mismatch than an actual revenue collapse. Verify with the PE team. The top PE spender is libertymutual.com at $11.5K.</p>
+      <p class="summary-text"><strong>Hivestack delivered $6,494.00</strong> across 37 advertisers led by Bausch &amp; Lomb ($978), Brown Forman ($847), and AT&amp;T ($587). <strong>Broadsign remains small at $388.57</strong> but shows healthcare and government advertisers at strong eCPMs ($15 CPM for uofmhealthwest.org).</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION B: NEW BUYERS -->
+<div class="section-block">
+  <div class="section-label">B &nbsp;·&nbsp; New Buyers</div>
+  <div class="section-header">First-Time Spenders This Week</div>
+  <div class="section-subhead">Advertisers appearing on each SSP with no prior-week revenue. ★ = new buyer in Top Spenders chart.</div>
+  <div class="insight-note" style="margin-bottom:24px;margin-top:0;padding-top:0;border-top:none;">Note: Vistar and Hivestack lack prior-week data. All current advertisers on those SSPs are shown as new — actual net-new accounts cannot be confirmed without prior files.</div>
+
+  <div class="two-col-equal">
+    <div class="card">
+      <div class="card-title">Vistar &nbsp;<span style="font-size:11px;color:rgba(245,247,250,0.4);font-weight:400;">228 advertisers (no prior data)</span></div>
+      <table class="data-table"><thead><tr><th>Advertiser</th><th>DSP</th><th style="text-align:right;">Revenue</th></tr></thead><tbody><tr><td>fcagroup.com</td><td>4149632</td><td style="text-align:right;">$15,530.91</td></tr><tr><td>TurboTax</td><td>PMG Comanaged</td><td style="text-align:right;">$14,763.54</td></tr><tr><td>Choice Hotels</td><td>Dentsu/Agyle</td><td style="text-align:right;">$9,369.26</td></tr><tr><td>T-Mobile</td><td>Rapport</td><td style="text-align:right;">$8,370.52</td></tr><tr><td>Ad Council</td><td>Ad Council for Paid Media</td><td style="text-align:right;">$6,411.32</td></tr><tr><td>nj.playmgm.com</td><td>9481</td><td style="text-align:right;">$3,312.83</td></tr><tr><td>Missouri Tobacco Quit Services</td><td>Nemo</td><td style="text-align:right;">$2,794.42</td></tr><tr><td>Carl's JR</td><td>PMG CKE</td><td style="text-align:right;">$2,431.15</td></tr><tr><td>Fidium</td><td>Novus Media US - Co-Managed</td><td style="text-align:right;">$1,804.87</td></tr><tr><td>Maryland Reads</td><td>BPI</td><td style="text-align:right;">$1,619.19</td></tr></tbody></table><div class="insight-note">+ 218 more new buyers</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Place Exchange &nbsp;<span style="font-size:11px;color:rgba(245,247,250,0.4);font-weight:400;">41 new</span></div>
+      <table class="data-table"><thead><tr><th>Advertiser</th><th>DSP</th><th style="text-align:right;">Revenue</th></tr></thead><tbody><tr><td>centro.com</td><td>adtheorent</td><td style="text-align:right;">$1,516.85</td></tr><tr><td>53.com</td><td>tradedesk</td><td style="text-align:right;">$1,124.46</td></tr><tr><td>superhuman.com</td><td>tradedesk</td><td style="text-align:right;">$894.94</td></tr><tr><td>navy.com</td><td>tradedesk</td><td style="text-align:right;">$766.47</td></tr><tr><td>californiaavocado.com</td><td>adtheorent</td><td style="text-align:right;">$661.77</td></tr><tr><td>quotient.com</td><td>neptune</td><td style="text-align:right;">$428.63</td></tr><tr><td>bcbsal.org</td><td>tradedesk</td><td style="text-align:right;">$329.01</td></tr><tr><td>usga.org</td><td>tradedesk</td><td style="text-align:right;">$262.32</td></tr><tr><td>thetravelagency.co</td><td>surfside</td><td style="text-align:right;">$236.36</td></tr><tr><td>ufonline.ufl.edu</td><td>outmoove</td><td style="text-align:right;">$205.96</td></tr><tr><td>oncampusadvertising.com</td><td>adomni</td><td style="text-align:right;">$189.45</td></tr><tr><td>knowthesignsla.org</td><td>tradedesk</td><td style="text-align:right;">$139.01</td></tr></tbody></table><div class="insight-note">+ 29 more new buyers</div>
+    </div>
+  </div>
+  <div class="two-col-equal">
+    <div class="card">
+      <div class="card-title">Hivestack &nbsp;<span style="font-size:11px;color:rgba(245,247,250,0.4);font-weight:400;">36 advertisers (no prior data)</span></div>
+      <table class="data-table"><thead><tr><th>Advertiser</th><th>DSP</th><th style="text-align:right;">Revenue</th></tr></thead><tbody><tr><td>Bausch & Lomb Inc</td><td>Perion DSP</td><td style="text-align:right;">$978.17</td></tr><tr><td>Brown Forman</td><td>Perion DSP</td><td style="text-align:right;">$847.38</td></tr><tr><td>AT&T</td><td>Perion DSP</td><td style="text-align:right;">$586.89</td></tr><tr><td>Cricket Wireless</td><td>Perion DSP</td><td style="text-align:right;">$526.43</td></tr><tr><td>Ivy Tech Community College</td><td>Perion DSP</td><td style="text-align:right;">$502.42</td></tr><tr><td>Exelon</td><td>Perion DSP</td><td style="text-align:right;">$411.00</td></tr><tr><td>Amelia Island Convention & Visitors Bureau</td><td>Perion DSP</td><td style="text-align:right;">$381.91</td></tr><tr><td>Verizon Value</td><td>Perion DSP</td><td style="text-align:right;">$270.69</td></tr><tr><td>Moon Valley Nurseries</td><td>Perion DSP</td><td style="text-align:right;">$228.42</td></tr><tr><td>ATDT</td><td>Perion DSP</td><td style="text-align:right;">$224.83</td></tr></tbody></table><div class="insight-note">+ 26 more new buyers</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Broadsign &nbsp;<span style="font-size:11px;color:rgba(245,247,250,0.4);font-weight:400;">2 new</span></div>
+      <table class="data-table"><thead><tr><th>Advertiser</th><th>DSP</th><th style="text-align:right;">Revenue</th></tr></thead><tbody><tr><td>republicservices.com</td><td>StackAdapt DSP</td><td style="text-align:right;">$10.10</td></tr><tr><td>nevadahealthlink.com</td><td>StackAdapt DSP</td><td style="text-align:right;">$2.54</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION C: CHURNED BUYERS -->
+<div class="section-block">
+  <div class="section-label">C &nbsp;·&nbsp; Churned Buyers</div>
+  <div class="section-header">Dropped Off This Week</div>
+  <div class="section-subhead">Advertisers present in the prior week (Mar 27) but absent this week, with prior revenue ≥$5. Vistar and Hivestack unavailable.</div>
+
+  <div class="two-col-equal">
+    <div class="card">
+      <div class="card-title">Place Exchange &nbsp;<span style="font-size:11px;color:rgba(245,247,250,0.4);font-weight:400;">16 churned</span></div>
+      <table class="data-table"><thead><tr><th>Advertiser</th><th>DSP</th><th style="text-align:right;">Prior Rev</th></tr></thead><tbody><tr><td>experian.com</td><td>viant</td><td style="text-align:right;color:#ef4444;">$85,610.24</td></tr><tr><td>tennis.com</td><td>stackadapt</td><td style="text-align:right;color:#ef4444;">$2,186.77</td></tr><tr><td>cbrands.com</td><td>adomni</td><td style="text-align:right;color:#ef4444;">$1,124.50</td></tr><tr><td>attrubyhcp.com</td><td>pulsepoint</td><td style="text-align:right;color:#ef4444;">$284.64</td></tr><tr><td>turkeyrun.com</td><td>tradedesk</td><td style="text-align:right;color:#ef4444;">$151.69</td></tr><tr><td>petoskeyarea.com</td><td>groundtruth</td><td style="text-align:right;color:#ef4444;">$121.64</td></tr><tr><td>lollapalooza.com</td><td>adomni</td><td style="text-align:right;color:#ef4444;">$106.87</td></tr><tr><td>tandyleather.com</td><td>groundtruth</td><td style="text-align:right;color:#ef4444;">$76.82</td></tr><tr><td>www.liquidlightwine.com/</td><td>surfside</td><td style="text-align:right;color:#ef4444;">$70.08</td></tr><tr><td>smwe.com</td><td>neptune</td><td style="text-align:right;color:#ef4444;">$67.44</td></tr><tr><td>discovermartin.com</td><td>groundtruth</td><td style="text-align:right;color:#ef4444;">$54.35</td></tr><tr><td>groundworks.com</td><td>viant</td><td style="text-align:right;color:#ef4444;">$21.35</td></tr><tr><td>pumpellytire.com</td><td>yahoodsp</td><td style="text-align:right;color:#ef4444;">$18.76</td></tr><tr><td>pbr.com</td><td>adomni</td><td style="text-align:right;color:#ef4444;">$15.02</td></tr><tr><td>www.delottery.com</td><td>nexxen</td><td style="text-align:right;color:#ef4444;">$8.64</td></tr><tr><td>papermill.org</td><td>tradedesk</td><td style="text-align:right;color:#ef4444;">$5.08</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-title">Broadsign &nbsp;<span style="font-size:11px;color:rgba(245,247,250,0.4);font-weight:400;">4 churned</span></div>
+      <table class="data-table"><thead><tr><th>Advertiser</th><th>DSP</th><th style="text-align:right;">Prior Rev</th></tr></thead><tbody><tr><td>Flame Broiler</td><td>OutMoove</td><td style="text-align:right;color:#ef4444;">$55.41</td></tr><tr><td>umich.edu</td><td>StackAdapt DSP</td><td style="text-align:right;color:#ef4444;">$34.47</td></tr><tr><td>nationalrestaurantshow.com</td><td>StackAdapt DSP</td><td style="text-align:right;color:#ef4444;">$14.57</td></tr><tr><td>cyera.com</td><td>StackAdapt DSP</td><td style="text-align:right;color:#ef4444;">$5.97</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION D: TOP SPENDERS -->
+<div class="section-block">
+  <div class="section-label">D &nbsp;·&nbsp; Top Spenders by SSP</div>
+  <div class="section-header">Top 8 Advertisers by Revenue</div>
+  <div class="section-subhead">Bars scaled to top spender. ★ = new buyer. WoW % shown where prior data exists.</div>
+
+  <div class="two-col-equal">
+    <div class="card">
+      <div class="card-title">Vistar</div>
+      <div class="bar-row">
+  <div class="bar-label" title="fcagroup.com">★ fcagroup.com</div>
+  <div class="bar-track"><div class="bar-fill top1" style="width:100.0%"></div></div>
+  <div class="bar-pct">$15.5K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="TurboTax">★ TurboTax</div>
+  <div class="bar-track"><div class="bar-fill top2" style="width:95.1%"></div></div>
+  <div class="bar-pct">$14.8K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Choice Hotels">★ Choice Hotels</div>
+  <div class="bar-track"><div class="bar-fill top3" style="width:60.3%"></div></div>
+  <div class="bar-pct">$9.4K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="T-Mobile">★ T-Mobile</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:53.9%"></div></div>
+  <div class="bar-pct">$8.4K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Ad Council">★ Ad Council</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:41.3%"></div></div>
+  <div class="bar-pct">$6.4K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="nj.playmgm.com">★ nj.playmgm.com</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:21.3%"></div></div>
+  <div class="bar-pct">$3.3K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Missouri Tobacco Quit Services">★ Missouri Tobacco Quit Services</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:18.0%"></div></div>
+  <div class="bar-pct">$2.8K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Carl's JR">★ Carl's JR</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:15.7%"></div></div>
+  <div class="bar-pct">$2.4K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Place Exchange</div>
+      <div class="bar-row">
+  <div class="bar-label" title="libertymutual.com">libertymutual.com</div>
+  <div class="bar-track"><div class="bar-fill top1" style="width:100.0%"></div></div>
+  <div class="bar-pct">$11.5K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼10%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="centro.com">★ centro.com</div>
+  <div class="bar-track"><div class="bar-fill top2" style="width:13.2%"></div></div>
+  <div class="bar-pct">$1.5K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼nan%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="53.com">★ 53.com</div>
+  <div class="bar-track"><div class="bar-fill top3" style="width:9.8%"></div></div>
+  <div class="bar-pct">$1.1K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼nan%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="michigan.gov">michigan.gov</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:9.1%"></div></div>
+  <div class="bar-pct">$1.0K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#22c55e;font-size:10px;font-weight:600;">▲1564%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="hrblock.com">hrblock.com</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:8.7%"></div></div>
+  <div class="bar-pct">$1.0K</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#22c55e;font-size:10px;font-weight:600;">▲17%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="ancora.com">ancora.com</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:8.0%"></div></div>
+  <div class="bar-pct">$919.33</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼59%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="superhuman.com">★ superhuman.com</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:7.8%"></div></div>
+  <div class="bar-pct">$894.94</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼nan%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="navy.com">★ navy.com</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:6.7%"></div></div>
+  <div class="bar-pct">$766.47</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼nan%</span></div>
+</div>
+    </div>
+  </div>
+  <div class="two-col-equal">
+    <div class="card">
+      <div class="card-title">Hivestack</div>
+      <div class="bar-row">
+  <div class="bar-label" title="Bausch & Lomb Inc">★ Bausch & Lomb Inc</div>
+  <div class="bar-track"><div class="bar-fill top1" style="width:100.0%"></div></div>
+  <div class="bar-pct">$978.17</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Brown Forman">★ Brown Forman</div>
+  <div class="bar-track"><div class="bar-fill top2" style="width:86.6%"></div></div>
+  <div class="bar-pct">$847.38</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="AT&T">★ AT&T</div>
+  <div class="bar-track"><div class="bar-fill top3" style="width:60.0%"></div></div>
+  <div class="bar-pct">$586.89</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Cricket Wireless">★ Cricket Wireless</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:53.8%"></div></div>
+  <div class="bar-pct">$526.43</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Ivy Tech Community College">★ Ivy Tech Community College</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:51.4%"></div></div>
+  <div class="bar-pct">$502.42</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Exelon">★ Exelon</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:42.0%"></div></div>
+  <div class="bar-pct">$411.00</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Amelia Island Convention & Visitors Bureau">★ Amelia Island Convention & Visito</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:39.0%"></div></div>
+  <div class="bar-pct">$381.91</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Verizon Value">★ Verizon Value</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:27.7%"></div></div>
+  <div class="bar-pct">$270.69</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:rgba(245,247,250,0.3);font-size:10px;">new</span></div>
+</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Broadsign</div>
+      <div class="bar-row">
+  <div class="bar-label" title="uofmhealthwest.org">uofmhealthwest.org</div>
+  <div class="bar-track"><div class="bar-fill top1" style="width:100.0%"></div></div>
+  <div class="bar-pct">$113.83</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#22c55e;font-size:10px;font-weight:600;">▲400%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="DC Lottery">DC Lottery</div>
+  <div class="bar-track"><div class="bar-fill top2" style="width:59.4%"></div></div>
+  <div class="bar-pct">$67.60</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼17%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Drexel University">Drexel University</div>
+  <div class="bar-track"><div class="bar-fill top3" style="width:24.9%"></div></div>
+  <div class="bar-pct">$28.29</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#22c55e;font-size:10px;font-weight:600;">▲103%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="viainfo.net">viainfo.net</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:23.4%"></div></div>
+  <div class="bar-pct">$26.62</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#22c55e;font-size:10px;font-weight:600;">▲3%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="unchealth.org">unchealth.org</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:19.6%"></div></div>
+  <div class="bar-pct">$22.35</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#22c55e;font-size:10px;font-weight:600;">▲196%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="Ultra Mobile">Ultra Mobile</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:17.4%"></div></div>
+  <div class="bar-pct">$19.79</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼69%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="The Excellence Collection">The Excellence Collection</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:11.3%"></div></div>
+  <div class="bar-pct">$12.81</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#ef4444;font-size:10px;font-weight:600;">▼91%</span></div>
+</div><div class="bar-row">
+  <div class="bar-label" title="va250.org">va250.org</div>
+  <div class="bar-track"><div class="bar-fill rest" style="width:11.0%"></div></div>
+  <div class="bar-pct">$12.48</div>
+  <div style="width:42px;text-align:right;flex-shrink:0;"><span style="color:#22c55e;font-size:10px;font-weight:600;">▲849%</span></div>
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION E: DSP INTELLIGENCE -->
+<div class="section-block">
+  <div class="section-label">E &nbsp;·&nbsp; DSP Intelligence</div>
+  <div class="section-header">DSP Rankings &amp; Premium eCPM Deals</div>
+  <div class="section-subhead">Top DSPs by revenue per SSP, plus deals running above $8 CPM.</div>
+
+  <div class="two-col-equal" style="margin-bottom:24px;">
+    <div class="card">
+      <div class="card-title">Top DSPs — Vistar</div>
+      <div class="bar-row">
+  <div class="bar-label">4149632</div>
+  <div class="bar-track"><div class="bar-fill primary" style="width:100.0%"></div></div>
+  <div class="bar-pct">$15.5K</div>
+</div><div class="bar-row">
+  <div class="bar-label">PMG Comanaged</div>
+  <div class="bar-track"><div class="bar-fill secondary" style="width:95.3%"></div></div>
+  <div class="bar-pct">$14.8K</div>
+</div><div class="bar-row">
+  <div class="bar-label">Rapport</div>
+  <div class="bar-track"><div class="bar-fill tertiary" style="width:63.4%"></div></div>
+  <div class="bar-pct">$9.8K</div>
+</div><div class="bar-row">
+  <div class="bar-label">Dentsu/Agyle</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:60.3%"></div></div>
+  <div class="bar-pct">$9.4K</div>
+</div><div class="bar-row">
+  <div class="bar-label">Ad Council for Paid Media</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:41.3%"></div></div>
+  <div class="bar-pct">$6.4K</div>
+</div><div class="bar-row">
+  <div class="bar-label">StackAdapt</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:34.5%"></div></div>
+  <div class="bar-pct">$5.4K</div>
+</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top DSPs — Place Exchange</div>
+      <div class="bar-row">
+  <div class="bar-label">tradedesk</div>
+  <div class="bar-track"><div class="bar-fill primary" style="width:100.0%"></div></div>
+  <div class="bar-pct">$18.2K</div>
+</div><div class="bar-row">
+  <div class="bar-label">adtheorent</div>
+  <div class="bar-track"><div class="bar-fill secondary" style="width:17.0%"></div></div>
+  <div class="bar-pct">$3.1K</div>
+</div><div class="bar-row">
+  <div class="bar-label">viant</div>
+  <div class="bar-track"><div class="bar-fill tertiary" style="width:5.7%"></div></div>
+  <div class="bar-pct">$1.0K</div>
+</div><div class="bar-row">
+  <div class="bar-label">dv360</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:5.5%"></div></div>
+  <div class="bar-pct">$1.0K</div>
+</div><div class="bar-row">
+  <div class="bar-label">adomni</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:5.3%"></div></div>
+  <div class="bar-pct">$972.83</div>
+</div><div class="bar-row">
+  <div class="bar-label">neptune</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:4.3%"></div></div>
+  <div class="bar-pct">$784.61</div>
+</div>
+    </div>
+  </div>
+  <div class="two-col-equal" style="margin-bottom:24px;">
+    <div class="card">
+      <div class="card-title">Top DSPs — Hivestack</div>
+      <div class="bar-row">
+  <div class="bar-label">Perion DSP</div>
+  <div class="bar-track"><div class="bar-fill primary" style="width:100.0%"></div></div>
+  <div class="bar-pct">$6.5K</div>
+</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top DSPs — Broadsign</div>
+      <div class="bar-row">
+  <div class="bar-label">StackAdapt DSP</div>
+  <div class="bar-track"><div class="bar-fill primary" style="width:100.0%"></div></div>
+  <div class="bar-pct">$212.85</div>
+</div><div class="bar-row">
+  <div class="bar-label">OutMoove</div>
+  <div class="bar-track"><div class="bar-fill secondary" style="width:46.3%"></div></div>
+  <div class="bar-pct">$98.51</div>
+</div><div class="bar-row">
+  <div class="bar-label">Displayce</div>
+  <div class="bar-track"><div class="bar-fill tertiary" style="width:19.8%"></div></div>
+  <div class="bar-pct">$42.08</div>
+</div><div class="bar-row">
+  <div class="bar-label">Illumin - via Broadsign Ads</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:7.7%"></div></div>
+  <div class="bar-pct">$16.28</div>
+</div><div class="bar-row">
+  <div class="bar-label">The Neuron</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:4.5%"></div></div>
+  <div class="bar-pct">$9.53</div>
+</div><div class="bar-row">
+  <div class="bar-label">Illumin</div>
+  <div class="bar-track"><div class="bar-fill muted" style="width:3.2%"></div></div>
+  <div class="bar-pct">$6.91</div>
+</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Premium eCPM Deals &nbsp;<span style="font-size:11px;color:rgba(245,247,250,0.4);font-weight:400;">eCPM &gt; $8 and revenue &gt; $10</span></div>
+    <table class="data-table"><thead><tr><th>SSP</th><th>Advertiser</th><th>DSP</th><th style="text-align:right;">eCPM</th><th style="text-align:right;">Revenue</th></tr></thead><tbody><tr><td>Vistar</td><td>wheelerclinic.org</td><td>StackAdapt</td><td style="text-align:right;color:#c775a4;">$19.14</td><td style="text-align:right;">$32.72</td></tr><tr><td>Vistar</td><td>Maryland Reads</td><td>BPI</td><td style="text-align:right;color:#c775a4;">$12.61</td><td style="text-align:right;">$1,619.19</td></tr><tr><td>Vistar</td><td>plpcsanjose.com</td><td>StackAdapt</td><td style="text-align:right;color:#c775a4;">$10.26</td><td style="text-align:right;">$25.47</td></tr><tr><td>Vistar</td><td>fcagroup.com</td><td>4149632</td><td style="text-align:right;color:#c775a4;">$10.00</td><td style="text-align:right;">$15,530.91</td></tr><tr><td>Place Exchange</td><td>ga.gov</td><td>yahoodsp</td><td style="text-align:right;color:#c775a4;">$18.57</td><td style="text-align:right;">$39.73</td></tr><tr><td>Place Exchange</td><td>centro.com</td><td>adtheorent</td><td style="text-align:right;color:#c775a4;">$11.41</td><td style="text-align:right;">$1,516.85</td></tr><tr><td>Place Exchange</td><td>navy.com</td><td>tradedesk</td><td style="text-align:right;color:#c775a4;">$9.55</td><td style="text-align:right;">$766.47</td></tr><tr><td>Place Exchange</td><td>quotient.com</td><td>neptune</td><td style="text-align:right;color:#c775a4;">$8.10</td><td style="text-align:right;">$428.63</td></tr><tr><td>Broadsign</td><td>visitportlandtexas.com</td><td>Illumin</td><td style="text-align:right;color:#c775a4;">$16.85</td><td style="text-align:right;">$10.27</td></tr><tr><td>Broadsign</td><td>uofmhealthwest.org</td><td>StackAdapt DSP</td><td style="text-align:right;color:#c775a4;">$15.00</td><td style="text-align:right;">$113.83</td></tr></tbody></table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION F: SALES OPPORTUNITIES -->
+<div class="section-block">
+  <div class="section-label">F &nbsp;·&nbsp; Sales Opportunities</div>
+  <div class="section-header">Actions for the Sales Team</div>
+  <div class="section-subhead">High-signal accounts to call, protect, expand, or win back this week.</div>
+  <div class="callout-grid">
+    <div class="callout">
+  <span class="callout-icon">🎯</span>
+  <div class="callout-headline">Protect New Vistar Buyer</div>
+  <div class="callout-body"><strong>fcagroup.com</strong> entered Vistar this week at <strong>$15,530.91</strong> via 4149632. Reach out to lock in a guaranteed deal.</div>
+</div><div class="callout">
+  <span class="callout-icon">💰</span>
+  <div class="callout-headline">Upsell fcagroup.com (Vistar)</div>
+  <div class="callout-body">Top Vistar spender at <strong>$15,531</strong> via DV360 deal at <strong>$10 eCPM</strong>. Active programmatic. Explore direct/PMP.</div>
+</div><div class="callout">
+  <span class="callout-icon">📈</span>
+  <div class="callout-headline">TurboTax Seasonal Surge</div>
+  <div class="callout-body"><strong>$14,764</strong> on Vistar this week — tax season peak. Follow up post-April 15 for post-season extension or retargeting campaign.</div>
+</div><div class="callout">
+  <span class="callout-icon">🔄</span>
+  <div class="callout-headline">Place Exchange Revenue Drop</div>
+  <div class="callout-body">PE revenue is <strong>$27,234.77</strong> this week vs $118,473.82 in the prior available week (Mar 27). Investigate with PE — could be reporting gap or buyer pullback.</div>
+</div><div class="callout">
+  <span class="callout-icon">🔁</span>
+  <div class="callout-headline">Win-Back: Place Exchange Churned Buyers</div>
+  <div class="callout-body"><strong>16</strong> buyers dropped off PE. Largest: <strong>experian.com</strong> (was $85,610.24). Check in with PE team on what triggered the drop.</div>
+</div><div class="callout">
+  <span class="callout-icon">⭐</span>
+  <div class="callout-headline">Premium eCPM: Maryland Reads (Vistar)</div>
+  <div class="callout-body">Running at <strong>$12.61 eCPM</strong> for $1,619.19 this week. Strong engagement signal. Ideal for a direct or sponsor-level conversation.</div>
+</div><div class="callout">
+  <span class="callout-icon">📡</span>
+  <div class="callout-headline">Hivestack Top Buyer Expansion</div>
+  <div class="callout-body"><strong>Bausch & Lomb Inc</strong> leads Hivestack at <strong>$978.17</strong> this week. No prior data available — confirm if this is a new or recurring buyer and explore deal upgrade.</div>
+</div><div class="callout">
+  <span class="callout-icon">🏥</span>
+  <div class="callout-headline">Healthcare Active on Broadsign</div>
+  <div class="callout-body"><strong>uofmhealthwest.org</strong> spent <strong>$113.83</strong> at $15.00 eCPM — highest on Broadsign. Healthcare vertical is active. Check for expansion across other SSPs.</div>
+</div><div class="callout">
+  <span class="callout-icon">📱</span>
+  <div class="callout-headline">T-Mobile Telecom Spend</div>
+  <div class="callout-body">T-Mobile at <strong>$8,371</strong> on Vistar this week. Telecom spend is strong. Explore T-Mobile presence on Hivestack or PE for incremental reach.</div>
+</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION G: DATA QUALITY NOTES -->
+<div class="section-block">
+  <div class="section-label">G &nbsp;·&nbsp; Data Quality Notes</div>
+  <div class="section-header">Normalization Assumptions &amp; Flags</div>
+  <div class="section-subhead">Review these before sharing externally or making budget decisions.</div>
+  <div class="card">
+    <table class="data-table">
+      <thead><tr><th>Item</th><th>Note</th><th style="text-align:center;width:70px;">Severity</th></tr></thead>
+      <tbody><tr><td>2026-04-03 prior week files</td><td>All four 2026-04-03 SSP files returned EDEADLK (filesystem deadlock) and could not be read. WoW comparisons use 2026-03-27 as the prior week for Place Exchange and Broadsign only.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#ef4444;border:1px solid #ef4444;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">High</span></td></tr><tr><td>Vistar prior week</td><td>No prior week data available — 2026-03-27 Vistar file is locked. All Vistar advertisers are flagged as "new buyers" but this reflects missing comparison data, not actual new entry.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#ef4444;border:1px solid #ef4444;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">High</span></td></tr><tr><td>Hivestack prior week</td><td>No prior week data available. Same caveat as Vistar — all Hivestack advertisers treated as new buyers.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#ef4444;border:1px solid #ef4444;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">High</span></td></tr><tr><td>Place Exchange prior week gap</td><td>Prior week comparison uses 2026-03-27 (2 weeks prior). The -77% WoW figure likely reflects this date gap rather than actual revenue decline.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#f59e0b;border:1px solid #f59e0b;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">Medium</span></td></tr><tr><td>Place Exchange currency</td><td>Revenue reported in buyer currency per the column header. Place Exchange does not confirm USD — flag for verification with the PE team.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#f59e0b;border:1px solid #f59e0b;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">Medium</span></td></tr><tr><td>Broadsign impressions</td><td>Some Broadsign impressions values appear fractional (sub-integer). Accepted as-is from source data.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#22c55e;border:1px solid #22c55e;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">Low</span></td></tr><tr><td>Vistar Buyer vs Bidder Name</td><td>Vistar rows with blank Buyer field fall back to Bidder Name (numeric IDs). DSP names for these rows may be DSP platform IDs, not human-readable names.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#22c55e;border:1px solid #22c55e;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">Low</span></td></tr><tr><td>New buyer inflation</td><td>Because Vistar and Hivestack lack prior week data, new buyer counts (228 Vistar, 36 Hivestack) represent all current-week advertisers, not truly net-new accounts.</td><td style="text-align:center;"><span style="background:rgba(0,0,0,0.3);color:#f59e0b;border:1px solid #f59e0b;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;">Medium</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <svg style="height:22px;width:107px;opacity:0.45;"  viewBox="0 0 940.93 194.71" xmlns="http://www.w3.org/2000/svg" aria-label="Taiv">
+  <defs><style>.cls-f{fill:#f5f7fa;}</style></defs>
+  <g>
+    <path class="cls-f" d="M577.56,20.12h37.14q2.96,7.4,3.9,9.85c.11.28.22.57.33.86.23.6.46,1.19.69,1.79.55,1.44,1.11,2.89,1.67,4.33.19.49.38.98.57,1.48,1.18,3.06,2.36,6.11,3.55,9.16,1.89,4.87,3.77,9.74,5.65,14.61,1.64,4.24,3.28,8.49,4.92,12.73,1.89,4.87,3.77,9.74,5.65,14.61,1.64,4.24,3.28,8.49,4.92,12.73,1.89,4.87,3.77,9.74,5.65,14.61,1.64,4.24,3.28,8.49,4.92,12.73,1.77,4.55,3.53,9.11,5.29,13.67,1.78,4.63,3.57,9.25,5.37,13.88.69,1.78,1.38,3.55,2.07,5.33.21.53.41,1.06.62,1.59.63,1.62,1.26,3.24,1.89,4.87.2.51.39,1.01.59,1.52.27.69.54,1.39.81,2.08.08.21.16.41.24.63q.54,1.41.54,1.69c-4.01.03-8.01.05-12.02.07-1.86,0-3.72.02-5.58.03-1.62.01-3.25.02-4.87.02-.86,0-1.72,0-2.57.02q-8.62.08-12.09-3.23c-.17-.16-.33-.31-.5-.47-2.28-2.39-3.1-5.78-4.12-8.84-.14-.43-.29-.85-.43-1.28-.38-1.12-.75-2.24-1.13-3.36-.59-1.78-1.19-3.56-1.79-5.33-.22-.64-.43-1.28-.65-1.93-.88-2.61-1.76-5.22-2.7-7.81-.07-.21-.15-.43-.23-.64-.06-.18-.13-.36-.2-.55q-.14-.47-.14-1.25h-58.8c-.26.94-.51,1.87-.77,2.84-.3.93-.6,1.86-.91,2.78-.09.26-.17.52-.26.79-.28.84-.56,1.68-.84,2.52-.2.59-.39,1.17-.59,1.76-.4,1.19-.8,2.38-1.2,3.57-.46,1.36-.92,2.73-1.37,4.1-.32.96-.64,1.92-.97,2.88-.15.44-.3.89-.44,1.33-1.49,4.46-2.92,8.1-7.08,10.71-1.6.78-3.13,1.32-4.91,1.32-.26,0-.52,0-.79,0-.29,0-.57,0-.87,0h-.92c-1,0-2,0-3,0-.69,0-1.38,0-2.08,0-1.64,0-3.28,0-4.91,0-1.86,0-3.73,0-5.59,0-3.83,0-7.67,0-11.5-.01q1.66-4.73,2.4-6.61c.07-.19.15-.38.22-.57.16-.4.32-.81.48-1.21.45-1.15.9-2.29,1.35-3.44.1-.25.19-.49.29-.75,1.25-3.2,2.48-6.4,3.72-9.6.49-1.27.98-2.53,1.46-3.8.12-.31.24-.62.36-.94,1.17-3.02,2.34-6.04,3.51-9.06,1.77-4.55,3.53-9.11,5.29-13.67,1.77-4.6,3.55-9.2,5.34-13.8.1-.26.2-.52.3-.78.8-2.06,1.6-4.12,2.4-6.18.7-1.81,1.4-3.61,2.1-5.42.1-.26.2-.52.3-.78,1.68-4.34,3.36-8.68,5.03-13.02,1.77-4.6,3.55-9.2,5.34-13.8.1-.26.2-.52.3-.78.8-2.06,1.6-4.12,2.4-6.18.7-1.81,1.4-3.61,2.1-5.42.1-.26.2-.52.3-.78,1.68-4.34,3.36-8.68,5.03-13.02,1.73-4.49,3.46-8.97,5.2-13.46.2-.53.41-1.05.61-1.58.28-.73.57-1.46.85-2.2q.12-.3.24-.62c.95-2.44,1.93-4.86,2.9-7.29ZM595.87,52.87c-.08.27-.15.54-.23.82-1.54,5.45-3.18,10.85-5.1,16.18-.94,2.62-1.85,5.25-2.75,7.88-.07.22-.15.44-.23.67-2.06,6.05-4.08,12.12-6.09,18.19-.65,1.96-1.3,3.92-1.95,5.89-.26.77-.51,1.53-.76,2.3-.93,2.8-1.88,5.59-2.87,8.37-.08.24-.17.47-.25.72-.07.21-.15.42-.22.63q-.19.5-.16,1.03h41.78q-2.41-7.45-4.88-14.88c-.15-.45-.3-.91-.46-1.36-.4-1.18-.8-2.37-1.2-3.55-.42-1.25-.84-2.5-1.26-3.75-1.58-4.69-3.17-9.39-4.76-14.08-.07-.2-.14-.4-.21-.6-.63-1.85-1.25-3.71-1.88-5.56-1.18-3.47-2.35-6.95-3.51-10.43q-.16-.47-.32-.95c-.83-2.5-1.63-5-2.41-7.51h-.26Z"/>
+    <path class="cls-f" d="M784.39,20.12c4.12-.02,8.25-.03,12.37-.04,1.92,0,3.83,0,5.75-.02,1.67,0,3.34-.01,5.01-.01.88,0,1.77,0,2.65,0,.99,0,1.98,0,2.97,0,.29,0,.58,0,.88,0,3.58.01,6.25,1.18,8.93,3.5,2.17,2.44,3.06,5.51,4.12,8.54.19.53.38,1.07.57,1.6.41,1.15.82,2.3,1.23,3.45,1.02,2.86,2.05,5.72,3.08,8.57.36,1,.72,2.01,1.09,3.01,1.57,4.36,3.15,8.72,4.74,13.07,1.83,5.03,3.65,10.05,5.46,15.09.06.17.12.33.18.5.3.83.6,1.66.9,2.49.06.16.12.32.18.49.12.33.23.65.35.98,1.06,2.94,2.12,5.88,3.18,8.82.27.74.53,1.47.8,2.21.81,2.23,1.61,4.46,2.42,6.69,2.33,6.43,4.66,12.87,6.89,19.34.06.17.12.34.18.52,1.77,5.11,3.31,10.26,4.72,15.47.15-.56.3-1.13.45-1.69.05-.17.09-.35.14-.53.32-1.19.63-2.37.94-3.56,1.42-5.37,3.1-10.63,4.92-15.88.15-.45.31-.89.46-1.34,1.84-5.32,3.71-10.63,5.63-15.93.07-.19.14-.39.21-.59.07-.2.14-.39.22-.6,1-2.77,1.99-5.54,2.99-8.31,1.79-5,3.59-10.01,5.38-15.01,1.77-4.93,3.54-9.86,5.31-14.79.59-1.65,1.18-3.31,1.78-4.96.58-1.6,1.15-3.2,1.72-4.8.6-1.67,1.2-3.34,1.8-5.01.32-.9.64-1.8.97-2.7,1.17-3.26,2.34-6.52,3.55-9.77.08-.21.16-.43.24-.65.66-1.73,1.48-3.14,2.75-4.51q.23-.25.47-.51c1.91-1.86,4.65-3.13,7.32-3.13.27,0,.54,0,.82,0,.29,0,.59,0,.89,0,.31,0,.62,0,.94,0,.86,0,1.71,0,2.56,0,.89,0,1.79,0,2.68,0,1.69,0,3.38,0,5.08,0,1.92,0,3.85,0,5.78,0,3.96,0,7.92,0,11.88.01-.15.85-.36,1.61-.67,2.41q-.13.33-.26.66c-.1.23-.19.47-.29.71-.1.25-.2.5-.3.76-.33.83-.66,1.67-1,2.5-.23.59-.47,1.18-.7,1.77-.5,1.25-1,2.49-1.49,3.74-.62,1.55-1.24,3.11-1.86,4.66-3.04,7.64-6.11,15.27-9.2,22.89-2.07,5.11-4.12,10.23-6.18,15.34-.12.29-.23.58-.35.87-3.78,9.4-7.54,18.82-11.29,28.24-3.8,9.56-7.63,19.12-11.48,28.66-2.32,5.75-4.63,11.51-6.95,17.27-.6,1.5-1.21,3-1.81,4.5-.46,1.14-.91,2.27-1.37,3.41-.22.55-.44,1.1-.66,1.65-1.1,2.74-2.2,5.48-3.29,8.22-.17.43-.34.86-.52,1.29-.31.79-.62,1.57-.94,2.36-.13.34-.27.68-.41,1.03-.12.29-.23.59-.35.89q-.28.65-.53.91c-.42.02-.85.03-1.27.03-.28,0-.55,0-.84,0-.31,0-.61,0-.93,0h-.97c-.88,0-1.76,0-2.64,0-.92,0-1.83,0-2.75,0-1.74,0-3.48,0-5.21,0-1.98,0-3.96,0-5.93,0-4.07,0-8.14,0-12.21-.01-.82-1.78-1.6-3.56-2.32-5.38-.1-.24-.19-.48-.29-.72-.31-.79-.62-1.57-.93-2.36-.22-.56-.45-1.12-.67-1.69-.48-1.2-.95-2.4-1.43-3.59-1.2-3.02-2.4-6.04-3.6-9.07-.19-.48-.39-.97-.58-1.45-2.18-5.47-4.36-10.94-6.57-16.4-.25-.63-.51-1.25-.76-1.88-.69-1.72-1.38-3.44-2.08-5.15-2.35-5.84-4.71-11.68-7.06-17.52-.11-.29-.23-.58-.35-.87-4.13-10.26-8.22-20.52-12.3-30.8-2.47-6.22-4.96-12.43-7.47-18.63-.1-.25-.2-.5-.31-.76-.1-.25-.21-.5-.31-.76-1.98-4.89-3.94-9.78-5.91-14.67-.48-1.21-.97-2.41-1.45-3.62q-4.64-11.53-6.44-16.09c-.12-.29-.23-.58-.35-.87-.1-.25-.2-.51-.3-.77-.09-.21-.17-.43-.26-.65q-.18-.51-.18-1.02Z"/>
+    <path class="cls-f" d="M396.71,19.9c.19,0,.38,0,.58,0,.63,0,1.27,0,1.91,0,.46,0,.92,0,1.38,0,1.27,0,2.53,0,3.8,0,1.37,0,2.73,0,4.1,0,2.68,0,5.35,0,8.03,0,2.17,0,4.35,0,6.52,0q.46,0,.94,0c.63,0,1.26,0,1.89,0,5.9,0,11.8,0,17.69,0,5.4,0,10.79,0,16.19,0,5.54,0,11.08,0,16.62,0,3.11,0,6.22,0,9.33,0,2.65,0,5.29,0,7.94,0,1.35,0,2.7,0,4.05,0,1.24,0,2.47,0,3.71,0,.45,0,.89,0,1.34,0,3.09-.02,6.03.13,8.36,2.42,1.51,1.81,2.08,3.64,2.37,5.93.03.23.06.46.09.7.11.81.21,1.62.32,2.43q.06.47.12.96c.3,2.34.6,4.68.88,7.02.1.76.19,1.53.29,2.29.09.74.18,1.48.28,2.21.04.35.09.7.13,1.05.06.49.12.97.18,1.46.04.28.07.55.11.83q.07.68.07,1.46h-46.94v126.11h-36.36V48.62h-47.19c0-1.43.05-2.73.24-4.13q.04-.29.08-.59c.09-.64.17-1.28.26-1.92.06-.45.12-.9.18-1.34.13-.94.26-1.87.39-2.81.17-1.2.33-2.39.49-3.59.12-.93.25-1.85.38-2.78.06-.44.12-.88.18-1.32q.58-4.38,1.67-6.28c.14-.27.29-.54.44-.82,1.74-2.12,4.28-3.14,6.97-3.14Z"/>
+    <path class="cls-f" d="M711.15,20.12c3.65-.02,7.3-.04,10.95-.05,1.69,0,3.39-.01,5.08-.02,1.64-.01,3.28-.02,4.91-.02.62,0,1.25,0,1.87-.01.87,0,1.75,0,2.63,0,.26,0,.51,0,.77-.01,2.97.02,5.38,1.06,7.49,3.14,2.13,2.32,2.74,4.96,2.73,8.04v.76c0,.84,0,1.67,0,2.51,0,.6,0,1.21,0,1.81,0,1.49,0,2.98,0,4.46,0,1.78,0,3.57,0,5.35,0,3.29,0,6.58,0,9.87,0,3.26,0,6.52,0,9.77v3.7c0,7.29,0,14.57-.01,21.86,0,7.08,0,14.16-.01,21.23v.66c0,2.19,0,4.38,0,6.57,0,4.46,0,8.93,0,13.39v.62c0,13.7-.01,27.41-.02,41.11-3.68.02-7.37.04-11.05.05-1.71,0-3.42.01-5.13.02-1.65.01-3.3.02-4.95.02-.63,0-1.26,0-1.89.01-.88,0-1.77,0-2.65,0-.26,0-.52,0-.78.01-2.85-.02-5.28-.95-7.33-2.97-2.81-3.32-2.73-6.94-2.7-11.07,0-.61,0-1.22,0-1.82,0-1.49,0-2.98,0-4.48,0-1.79,0-3.58,0-5.36,0-3.3,0-6.6,0-9.9,0-3.27.01-6.53.01-9.8v-.62c0-1.03,0-2.06,0-3.1,0-7.31,0-14.61.02-21.92.01-7.1.02-14.2.02-21.29v-.66c0-2.2,0-4.4,0-6.59,0-4.48,0-8.95,0-13.43v-.62c.01-13.74.03-27.48.04-41.23Z"/>
+    <g>
+      <path class="cls-f" d="M317.79,0H37.02l84.58,49.73,187.46,111.65c3.85,2.29,8.8-.38,8.8-4.75V0h-.07Z"/>
+      <path class="cls-f" d="M8.74,4.54c-.77-.46-1.58-.71-2.38-.8-.05,0-.1-.01-.15-.02-.04,0-.09,0-.13,0-.09,0-.19,0-.28,0-.02,0-.05,0-.07,0-.09,0-.18,0-.26,0-.07,0-.14,0-.21.02-.02,0-.05,0-.07,0-2.76.27-5.17,2.48-5.17,5.52v149.87h0v7.26l58.55-.38,95.37-.06h126.17l-85.16-50.48L8.74,4.54Z"/>
+      <path class="cls-f" d="M220.59,180.52h-125.29c-1.07,0-1.95.81-2.05,1.85h-.01s0,.21,0,.21c0,0,0,0,0,0v12.12h129.41v-12.12c0-1.14-.92-2.06-2.06-2.06Z"/>
+    </g>
+  </g>
+</svg>
+  <div class="footer-caption">Taiv Programmatic Opportunities Summary &nbsp;·&nbsp; Auto-generated April 13, 2026 &nbsp;·&nbsp; Internal use only</div>
+</div>
+
+</div>
+</body>
+</html>
